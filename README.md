@@ -9,12 +9,13 @@ Start by cloning this repository:
 
 ```
 git clone https://codeberg.org/svierne/archipelago-multiworld-docker.git
+cd archipelago-multiworld-docker
+git submodule update --init
 ```
 
 Then, build the container image:
 
 ```
-cd archipelago-multiworld-docker
 docker build -t archipelago-multiworld .
 ```
 
