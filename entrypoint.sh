@@ -2,7 +2,7 @@
 
 APP_DIR="/app"
 
-DATA_DIR="/Archipelago"
+DATA_DIR="/.local/share/Archipelago"
 PLAYERS_DIR="${DATA_DIR}/Players"
 OUTPUT_DIR="${DATA_DIR}/output"
 
