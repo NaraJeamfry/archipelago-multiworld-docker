@@ -17,10 +17,10 @@ then
 	if [[ -z "${SSL_CERT_PATH}" || -z "${SSL_CERT_KEY_PATH}" ]]
 	then
 		echo "entrypoint.sh: Hosting without SSL encryption."
-		python "${APP_DIR}/MultiServer.py" "${ZIP_FILE}"
+		exec python "${APP_DIR}/MultiServer.py" "${ZIP_FILE}"
 	else
 		echo "entrypoint.sh: Hosting with SSL encryption."
-		python "${APP_DIR}/MultiServer.py" "${ZIP_FILE}" \
+		exec python "${APP_DIR}/MultiServer.py" "${ZIP_FILE}" \
 			--cert "${SSL_CERT_PATH}" \
 			--cert_key "${SSL_CERT_KEY_PATH}"
 	fi
@@ -28,6 +28,6 @@ then
 else
 	cd "${DATA_DIR}"
 	echo "entrypoint.sh: Generating a new game."
-	python "${APP_DIR}/Generate.py"
+	exec python "${APP_DIR}/Generate.py"
 fi
 
